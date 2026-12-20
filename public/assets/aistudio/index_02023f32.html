@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Diary Elite Edition</title>
+    <style>
+        :root {
+            --bg: #0d1117; --card: #161b22; --text: #c9d1d9;
+            --accent: #58a6ff; --border: #30363d; --danger: #da3633; --success: #238636;
+            --trans: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- КОЛЕКЦІЯ ТЕМ --- */
+        body.light-theme { --bg: #f6f8fa; --card: #ffffff; --text: #24292f; --accent: #0969da; --border: #d0d7de; }
+        body.space-theme { --bg: #050505; --card: #11111b; --text: #e0e0e0; --accent: #7aa2f7; --border: #292e42; }
+        body.cyber-theme { --bg: #0b0214; --card: #1a0430; --text: #00fff2; --accent: #ff00ff; --border: #ff00ff; }
+        body.forest-theme { --bg: #0a110a; --card: #152215; --text: #e0f0e0; --accent: #4caf50; --border: #2e4d2e; }
+        body.matrix-theme { --bg: #000000; --card: #050505; --text: #00ff41; --accent: #00ff41; --border: #003b00; }
+        body.sunset-theme { --bg: #1a0f1a; --card: #2d162d; --text: #ffcc33; --accent: #ff5e62; --border: #4a1c4a; }
+        body.ocean-theme { --bg: #00121a; --card: #001f2d; --text: #ade8f4; --accent: #00b4d8; --border: #0077b6; }
+        body.gold-theme { --bg: #0c0c0c; --card: #1a1a1a; --text: #f1c40f; --accent: #d4af37; --border: #333333; }
+        body.lavender-theme { --bg: #f3f0ff; --card: #ffffff; --text: #5a4da3; --accent: #8e7cc3; --border: #d9d4f0; }
+        body.retro-theme { --bg: #c0c0c0; --card: #808080; --text: #000080; --accent: #0000ff; --border: #404040; }
+        body.rosegold-theme { --bg: #1a0f0f; --card: #2d1a1a; --text: #ffcccc; --accent: #b76e79; --border: #4a2c2c; }
+        body.emerald-theme { --bg: #0a1a0a; --card: #0f2d0f; --text: #c8f0c8; --accent: #50c878; --border: #1e4d1e; }
+        body.midnight-theme { --bg: #000000; --card: #0a0a0a; --text: #888888; --accent: #444444; --border: #1a1a1a; }
+        body.dracula-theme { --bg: #282a36; --card: #44475a; --text: #f8f8f2; --accent: #bd93f9; --border: #6272a4; }
+        body.nord-theme { --bg: #2e3440; --card: #3b4252; --text: #eceff4; --accent: #88c0d0; --border: #4c566a; }
+        body.neoncity-theme { --bg: #0a0014; --card: #1a0a2e; --text: #ff00ff; --accent: #00ffff; --border: #ff00ff; }
+        body.neonnight-theme { --bg: #1a0033; --card: rgba(50, 0, 100, 0.6); --text: #e0d0ff; --accent: #a855f7; --border: #6b21a8; }
+        body.aurora-theme { --bg: #001a1a; --card: rgba(0, 50, 50, 0.6); --text: #ccffee; --accent: #10b981; --border: #059669; }
+        body.lava-theme { --bg: #1a0000; --card: rgba(60, 20, 0, 0.6); --text: #ffeecc; --accent: #f59e0b; --border: #dc2626; }
+        body.ultramarine-theme { --bg: #000a1a; --card: rgba(0, 30, 80, 0.6); --text: #cce0ff; --accent: #3b82f6; --border: #1e40af; }
+        body.cybermint-theme { --bg: #001a0a; --card: rgba(0, 60, 40, 0.6); --text: #ccffee; --accent: #00ff88; --border: #00cc66; }
+        body.sakura-theme { --bg: #2d1520; --card: #3d1f2e; --text: #ffc4e1; --accent: #ff69b4; --border: #8b3a62; }
+        body.coffee-theme { --bg: #1a0f0a; --card: #2d1f1a; --text: #d4a574; --accent: #8b4513; --border: #5c2e1a; }
+        body.galaxy-theme { --bg: #0a0015; --card: #1a0f2e; --text: #b8a9ff; --accent: #9d4edd; --border: #5a189a; }
+        body.toxic-theme { --bg: #0a1a05; --card: #152d0f; --text: #ccff00; --accent: #76ff03; --border: #558b2f; }
+        body.vapor-theme { --bg: #1a0033; --card: #2e0a4d; --text: #ff6ec7; --accent: #00d9ff; --border: #7b2cbf; }
+        body.desert-theme { --bg: #1a1205; --card: #2d2010; --text: #ffcc80; --accent: #ff6f00; --border: #8b6914; }
+        body.arctic-theme { --bg: #0a1520; --card: #152535; --text: #e0f7ff; --accent: #80deea; --border: #006064; }
+        body.volcano-theme { --bg: #200a05; --card: #351510; --text: #ffccbc; --accent: #ff5722; --border: #bf360c; }
+        body.neon-pink-theme { --bg: #1a0014; --card: #2e0a28; --text: #ffb3d9; --accent: #ff1493; --border: #c71585; }
+        body.hacker-theme { --bg: #000a00; --card: #001a00; --text: #00ff00; --accent: #39ff14; --border: #003300; }
+
+        /* --- ГРАДІЄНТИ ТЕМ --- */
+        body.neonnight-theme { background: linear-gradient(135deg, #1a0033 0%, #000a1a 100%); background-attachment: fixed; }
+        body.aurora-theme { background: linear-gradient(135deg, #001a1a 0%, #001a33 100%); background-attachment: fixed; }
+        body.lava-theme { background: linear-gradient(135deg, #1a0000 0%, #331a00 100%); background-attachment: fixed; }
+        body.ultramarine-theme { background: linear-gradient(135deg, #000a1a 0%, #001a33 100%); background-attachment: fixed; }
+        body.cybermint-theme { background: linear-gradient(135deg, #001a0a 0%, #00331a 100%); background-attachment: fixed; }
+        body.neonnight-theme .card, body.aurora-theme .card, body.lava-theme .card, 
+        body.ultramarine-theme .card, body.cybermint-theme .card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* --- ШРИФТИ --- */
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: var(--trans); overflow-x: hidden; }
+        body.font-mono { font-family: 'Courier New', Consolas, Monaco, monospace; }
+        body.font-serif { font-family: Georgia, 'Times New Roman', serif; }
+        body.font-system { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+        body.font-comic { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive; }
+        
+        .top-bar { position: fixed; top: 0; width: 100%; height: 65px; background: rgba(22, 27, 34, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 25px; z-index: 1000; box-sizing: border-box; }
+        .sidebar { position: fixed; left: -300px; top: 0; width: 280px; height: 100%; background: var(--card); border-right: 1px solid var(--border); transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1); z-index: 1100; padding-top: 20px; box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+        .sidebar.open { left: 0; }
+        .sidebar-item { padding: 16px 25px; cursor: pointer; border-bottom: 1px solid var(--border); transition: var(--trans); display: flex; align-items: center; gap: 12px; }
+        .sidebar-item:hover { background: rgba(88, 166, 255, 0.1); color: var(--accent); padding-left: 35px; }
+        .container { max-width: 550px; width: 100%; margin: 90px auto; padding: 20px; box-sizing: border-box; }
+        .card { background: var(--card); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 25px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.2); animation: slideUp 0.6s ease-out forwards; opacity: 0; }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .card-header { background: rgba(128,128,128,0.03); padding: 15px 20px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        input, select, textarea { width: 100%; padding: 14px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); box-sizing: border-box; outline: none; transition: var(--trans); }
+        button { width: 100%; padding: 14px; border-radius: 10px; background: var(--accent); border: none; color: white; font-weight: bold; cursor: pointer; margin: 8px 0; transition: var(--trans); }
+        button:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #30363d; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .row { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); align-items: center; transition: var(--trans); }
+        .progress-bar { width: 100%; background: var(--border); height: 12px; border-radius: 20px; margin: 15px 0; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), #2ea043); width: 0%; transition: 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .anim-active .progress-fill { animation: shimmer 2s infinite linear; background-size: 200% 100%; background-image: linear-gradient(90deg, var(--success), #3fb950, var(--success)); }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .blur-active .grade-val { filter: blur(8px); background: rgba(128,128,128,0.1); padding: 2px 8px; border-radius: 4px; cursor: pointer; user-select: none; }
+        .blur-active .grade-val.revealed { filter: blur(0); background: rgba(88, 166, 255, 0.2); }
+        .hidden { display: none !important; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; z-index: 1050; }
+        .overlay.show { display: block; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
+        
+        /* --- LIQUID GLASS EFFECT --- */
+        body.glass-active .card { 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        body.glass-active .top-bar { 
+            background: linear-gradient(180deg, rgba(22, 27, 34, 0.8) 0%, rgba(22, 27, 34, 0.6) 100%);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+        }
+        
+        /* --- СТИЛІ ДЛЯ СТАТИСТИКИ --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .stat-card {
+            background: rgba(128,128,128,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--trans);
+        }
+        .stat-card:hover {
+            background: rgba(88, 166, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        /* --- ЦИТАТА --- */
+        .quote-box {
+            background: rgba(88, 166, 255, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        /* --- ДОСЯГНЕННЯ --- */
+        .badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .badge {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background: var(--card);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--trans);
+        }
+        .badge:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 5px 20px rgba(88, 166, 255, 0.4);
+        }
+        .badge.locked {
+            opacity: 0.3;
+            filter: grayscale(100%);
+            border-color: var(--border);
+        }
+        .badge-tooltip {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            border: 1px solid var(--accent);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--trans);
+            font-style: normal;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        .badge-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid var(--accent);
+        }
+        .badge.active .badge-tooltip {
+            opacity: 1;
+        }
+        
+        /* --- КАЛЕНДАР --- */
+        .calendar-wrapper {
+            background: rgba(128,128,128,0.03);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .cal-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-align: center;
+        }
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .cal-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: var(--trans);
+            cursor: pointer;
+        }
+        .cal-day:hover:not(.empty) {
+            background: rgba(88, 166, 255, 0.2);
+            transform: scale(1.05);
+        }
+        .cal-day.empty {
+            background: transparent;
+            border: none;
+        }
+        .cal-day.today {
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+        }
+        .cal-day.has-grades {
+            position: relative;
+        }
+        .cal-day.has-grades::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            width: 4px;
+            height: 4px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+        
+        /* --- ЧАСТИНКИ --- */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            display: none;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+            25% { opacity: 0.3; }
+            50% { transform: translate(50px, -50px) scale(1.2); opacity: 0.5; }
+            75% { opacity: 0.3; }
+        }
+        
+        /* --- ФІШКИ ДЛЯ ОЦІНОК --- */
+        .subject-stats {
+            display: flex;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(128,128,128,0.05);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+        .subject-stats span {
+            opacity: 0.7;
+        }
+        .grade-trend {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 1.2em;
+        }
+        
+        /* --- ФІШКИ ДЛЯ ТАБЕЛЮ --- */
+        .semester-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .semester-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: var(--trans);
+        }
+        .semester-card:hover::before {
+            opacity: 1;
+        }
+        .grade-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .grade-excellent { background: rgba(35, 134, 54, 0.3); color: var(--success); }
+        .grade-good { background: rgba(88, 166, 255, 0.3); color: var(--accent); }
+        .grade-average { background: rgba(241, 196, 15, 0.3); color: #f1c40f; }
+        
+        /* --- ФІШКИ ДЛЯ НАЛАШТУВАНЬ --- */
+        .settings-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(128,128,128,0.03);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .settings-section h4 {
+            margin: 0 0 15px 0;
+            font-size: 0.9em;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .theme-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .theme-item {
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: var(--trans);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            text-align: center;
+            padding: 5px;
+        }
+        .theme-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+        .theme-item.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.5);
+        }
+
+        /* Teacher workspace and lesson details */
+        .teacher-hero{padding:24px;border-radius:18px;background:linear-gradient(135deg,rgba(88,166,255,.2),rgba(88,166,255,.03));border:1px solid var(--border);margin-bottom:20px}
+        .teacher-hero h2{margin:0 0 8px;color:var(--accent)} .teacher-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+        .teacher-grid .card{margin:0;opacity:1}.danger-btn{background:var(--danger)!important}.week-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 20px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:14px}
+        .week-switch button{width:48px;min-width:48px;font-size:22px;padding:8px;margin:0}.week-switch strong{text-align:center;flex:1}
+        .lesson-row{cursor:pointer}.lesson-row:hover{background:rgba(88,166,255,.08)}.task-section{padding:16px 20px;border-bottom:1px solid var(--border)}.task-section h4{margin:0 0 8px;color:var(--accent)}.task-section p{white-space:pre-wrap;margin:0;line-height:1.5}
+        .teacher-label{font-size:.8rem;opacity:.75;margin-top:8px;display:block}
+
+    </style>
+</head>
+<body id="app-body">
+
+<div class="particles" id="particles"></div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="top-bar">
+    <div style="cursor:pointer; font-size:24px; padding: 10px;" onclick="openMenu()">☰</div>
+    <div style="margin-left:10px; font-weight:bold; letter-spacing: 1px;">🚀 SMART DIARY PRO</div>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <div style="padding:25px; font-weight:bold; color: var(--accent); font-size: 1.2rem;">МЕНЮ</div>
+    <div class="sidebar-item" onclick="nav('diary')">📅 Розклад</div>
+    <div class="sidebar-item" onclick="nav('subjects')">📊 Оцінки</div>
+    <div class="sidebar-item" onclick="nav('stats')">📈 Статистика</div>
+    <div class="sidebar-item" onclick="nav('semester')">🏆 Табель</div>
+    <div class="sidebar-item" onclick="nav('settings')">⚙️ Налаштування</div>
+    <div class="sidebar-item" style="color:var(--danger); margin-top: 50px; border-top: 1px solid var(--border)" onclick="logout()">🚪 Вихід</div>
+</nav>
+
+<div class="container" id="main-content">
+    <div id="login-page" class="card" style="padding:40px; text-align:center; opacity: 1;">
+        <h1>🪐</h1><h2>Вхід / Реєстрація</h2>
+        <input type="text" id="login-input" placeholder="Логін">
+        <input type="text" id="name-input" placeholder="Ім'я та прізвище (для нових учнів)">
+        <button onclick="handleLogin()">Зареєструватися / Увійти</button>
+    </div>
+
+    <div id="teacher-page" class="hidden">
+        <div class="teacher-hero"><h2>👨‍🏫 Кабінет учителя</h2><p style="margin:0;opacity:.8">Керування оцінками, семестром і навчальними завданнями</p></div>
+        
+        <div class="card">
+            <div class="card-header">📋 Список зареєстрованих учнів</div>
+            <div style="padding:18px">
+                <div id="registered-students-list" style="max-height: 150px; overflow-y: auto; margin-bottom: 10px;">Пошук учнів...</div>
+                <button onclick="loadRegisteredStudents()" style="background:var(--accent)">Оновити список учнів</button>
+            </div>
+        </div>
+
+        <div class="card"><div class="card-header">👤 Учень</div><div style="padding:18px"><label class="teacher-label" for="t-student">Логін учня</label><input type="text" id="t-student" placeholder="Наприклад, login учня"></div></div>
+        
+        <div class="teacher-grid">
+          <div class="card"><div class="card-header">📝 Поточна оцінка</div><div style="padding:18px">
+            <label class="teacher-label">Тиждень</label><select id="t-week-select"><option value="0">Поточний тиждень</option><option value="-1">Минулий тиждень</option><option value="1">Наступний тиждень</option></select>
+            <label class="teacher-label">День</label><select id="t-day"><option>Пн</option><option>Вт</option><option>Ср</option><option>Чт</option><option>Пт</option></select>
+            <label class="teacher-label">Предмет</label><select id="t-sub">
+              <option>📜 Історія</option><option>📐 Математика</option><option>🏃‍♂️ Фізкультура</option><option>💻 Інформатика</option><option>🌍 Географія</option><option>🌿 Пізнаємо природу</option><option>🇬🇧 Англійська</option><option>📚 Укр. література</option><option>✍️ Укр. мова</option><option>🎵 Музика</option><option>🎨 Образотворче мистецтво</option>
+            </select><label class="teacher-label">Бал (від 1 до 12)</label><input type="number" id="t-grade" min="1" max="12" step="1" placeholder="1–12">
+            <button onclick="saveGrade()" style="background:var(--success)">Зберегти оцінку</button>
+          </div></div>
+          
+          <div class="card"><div class="card-header">🏆 Семестрова оцінка</div><div style="padding:18px">
+            <label class="teacher-label">Предмет</label><select id="ts-sub">
+              <option>📜 Історія</option><option>📐 Математика</option><option>🏃‍♂️ Фізкультура</option><option>💻 Інформатика</option><option>🌍 Географія</option><option>🌿 Пізнаємо природу</option><option>🇬🇧 Англійська</option><option>📚 Укр. література</option><option>✍️ Укр. мова</option><option>🎵 Музика</option><option>🎨 Образотворче мистецтво</option>
+            </select><label class="teacher-label">Бал (від 1 до 12)</label><input type="number" id="ts-grade" min="1" max="12" step="1" placeholder="1–12">
+            <button onclick="saveSem()" style="background:#f1c40f;color:#111">Виставити семестрову</button>
+          </div></div>
+          
+          <div class="card"><div class="card-header">📚 Завдання до уроку</div><div style="padding:18px">
+            <label class="teacher-label">День тижня</label><select id="task-day"><option>Пн</option><option>Вт</option><option>Ср</option><option>Чт</option><option>Пт</option></select>
+            <label class="teacher-label">Предмет</label><select id="task-sub">
+              <option>📜 Історія</option><option>📐 Математика</option><option>🏃‍♂️ Фізкультура</option><option>💻 Інформатика</option><option>🌍 Географія</option><option>🌿 Пізнаємо природу</option><option>🇬🇧 Англійська</option><option>📚 Укр. література</option><option>✍️ Укр. мова</option><option>🎵 Музика</option><option>🎨 Образотворче мистецтво</option>
+            </select>
+            <label class="teacher-label">Тиждень для завдання</label><select id="task-week"><option value="-1">Минулий тиждень</option><option value="0" selected>Поточний тиждень</option><option value="1">Наступний тиждень</option></select>
+            <label class="teacher-label">Завдання на уроці</label><textarea id="task-classwork" rows="3" placeholder="Що виконували на уроці…"></textarea>
+            <label class="teacher-label">Домашнє завдання</label><textarea id="task-homework" rows="3" placeholder="Що задати додому…"></textarea>
+            <button onclick="saveTasks()" style="background:var(--success)">Зберегти завдання</button>
+          </div></div>
+        </div>
+        
+        <div class="card"><div class="card-header">🗑️ Керування оцінками учня</div><div style="padding:18px">
+          <button onclick="loadStudentGrades()" style="background:#9b59b6">Показати оцінки для видалення</button><div id="grades-to-delete" style="margin-top:12px"></div>
+          <button class="danger-btn" onclick="deleteAllStudentGrades()">Видалити УСІ оцінки цього учня</button>
+          <button class="danger-btn" onclick="deleteAllStudentsGradesGlobal()" style="margin-top: 10px;">💣 Видалити УСІ оцінки УСІХ учнів</button>
+        </div></div>
+        
+        <div class="card"><div class="card-header">⚙️ Керування щоденником</div><div style="padding:18px">
+          <button onclick="newWeek()">🔄 Архівувати тиждень / почати новий</button><button onclick="globalClearDiary()" style="background:#e67e22">🗑 Скинути розклад усім</button><button class="danger-btn" onclick="globalClearAll()">💣 Скинути всі дані</button>
+        </div></div>
+    </div>
+
+    <div id="student-container" class="hidden">
+        <div id="diary" class="page">
+            <h3>📅 Розклад</h3>
+            <div class="week-switch"><button aria-label="Минулий тиждень" onclick="changeWeek(-1)">‹</button><strong id="week-label">Поточний тиждень</strong><button aria-label="Наступний тиждень" onclick="changeWeek(1)">›</button></div>
+            <div id="diary-list"></div>
+            <div id="week-history" class="hidden" style="margin-top:20px"></div>
+            <div id="lesson-detail" class="hidden"></div>
+        </div>
+        
+        <div id="subjects" class="page">
+            <h3>📊 Оцінки</h3>
+            <div id="sub-btns"></div>
+            <div id="sub-details" class="hidden">
+                <button onclick="backToSubs()" style="background:var(--border)">⬅️ Назад</button>
+                <div id="det-card"></div>
+            </div>
+        </div>
+        
+        <div id="stats" class="page">
+            <h3>📈 Статистика</h3>
+            
+            <div class="card" style="padding:20px">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Всього оцінок</div>
+                        <div class="stat-value" id="total-grades">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Середній бал</div>
+                        <div class="stat-value" id="avg-grade">0.0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Дванадцятьок</div>
+                        <div class="stat-value" id="perfect-grades">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Серія днів</div>
+                        <div class="stat-value" id="streak-days">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="padding:25px">
+                <h4 style="margin:0 0 15px 0; opacity:0.8; font-size:0.9em; text-transform:uppercase; letter-spacing:1px;">🏆 Досягнення</h4>
+                <div class="quote-box" id="quote">"Освіта - найпотужніша зброя 💪"</div>
+                <div class="badges" id="badges-container"></div>
+            </div>
+            
+            <div class="card" style="padding:20px">
+                <h4 style="margin:0 0 15px 0; opacity:0.8; font-size:0.9em; text-transform:uppercase; letter-spacing:1px;">📆 Календар активності</h4>
+                <div class="calendar-wrapper">
+                    <div class="cal-header">
+                        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
+                    </div>
+                    <div class="calendar" id="calendar"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="semester" class="page">
+            <h3>🏆 Табель</h3>
+            <div class="card" style="padding:20px">
+                <p>Успішність:</p>
+                <div class="progress-bar"><div id="p-fill" class="progress-fill"></div></div>
+            </div>
+            <div id="sem-list"></div>
+        </div>
+        
+        <div id="settings" class="page">
+            <h3>⚙️ Налаштування</h3>
+            <div class="card" style="padding:10px 25px">
+                <div class="setting-item">
+                    <span>Тема</span>
+                    <select id="theme-select" style="width:200px; margin:0; font-size:14px;" onchange="updateSettings()">
+                        <option value="dark">🌙 Dark Default</option>
+                        <option value="light">☀️ Light Mode</option>
+                        <option value="space">🌌 Deep Space</option>
+                        <option value="cyber">🤖 Cyberpunk</option>
+                        <option value="forest">🌲 Forest</option>
+                        <option value="matrix">💚 Matrix</option>
+                        <option value="sunset">🌅 Sunset</option>
+                        <option value="ocean">🌊 Ocean</option>
+                        <option value="gold">👑 Luxury Gold</option>
+                        <option value="lavender">💜 Lavender</option>
+                        <option value="retro">🕹️ Retro 90s</option>
+                        <option value="rosegold">💎 Rose Gold</option>
+                        <option value="emerald">💚 Emerald</option>
+                        <option value="midnight">🌑 Midnight</option>
+                        <option value="dracula">🧛 Dracula</option>
+                        <option value="nord">❄️ Nord Arctic</option>
+                        <option value="neoncity">🏙️ Neon City</option>
+                        <option value="neonnight">🌌 Неонова ніч</option>
+                        <option value="aurora">🌠 Північне сяйво</option>
+                        <option value="lava">🌋 Лавовий сплеск</option>
+                        <option value="ultramarine">🌊 Ультрамарин</option>
+                        <option value="cybermint">⚡ Кібер-м'ята</option>
+                        <option value="sakura">🌸 Сакура</option>
+                        <option value="coffee">☕ Кава</option>
+                        <option value="galaxy">🌌 Галактика</option>
+                        <option value="toxic">☢️ Токсик</option>
+                        <option value="vapor">🌊 Vaporwave</option>
+                        <option value="desert">🏜️ Пустеля</option>
+                        <option value="arctic">🧊 Арктика</option>
+                        <option value="volcano">🌋 Вулкан</option>
+                        <option value="neon-pink">💗 Неон-Рожевий</option>
+                        <option value="hacker">👾 Hacker Green</option>
+                    </select>
+                </div>
+                <div class="setting-item"><span>Анімація</span><label class="switch"><input type="checkbox" id="anim-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item"><span>Приватність</span><label class="switch"><input type="checkbox" id="blur-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item"><span>💧 Liquid Glass</span><label class="switch"><input type="checkbox" id="glass-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item"><span>✨ Частинки</span><label class="switch"><input type="checkbox" id="particles-toggle" onchange="updateSettings()"><span class="slider"></span></label></div>
+                <div class="setting-item">
+                    <span>Шрифт</span>
+                    <select id="font-select" style="width:140px; margin:0;" onchange="updateSettings()">
+                        <option value="default">Segoe UI</option>
+                        <option value="mono">Monospace</option>
+                        <option value="serif">Serif</option>
+                        <option value="system">System</option>
+                        <option value="comic">Comic Sans</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+    const firebaseConfig = { databaseURL: "https://myschool-bbfb7-default-rtdb.europe-west1.firebasedatabase.app/" };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const scheduleData = { 
+        "Пн": ["📜 Історія", "📐 Математика", "🏃‍♂️ Фізкультура", "💻 Інформатика"], 
+        "Вт": ["🌍 Географія", "🌿 Пізнаємо природу", "🇬🇧 Англійська", "📐 Математика"], 
+        "Ср": ["📚 Укр. література", "🏃‍♂️ Фізкультура", "📐 Математика", "✍️ Укр. мова"], 
+        "Чт": ["🌿 Пізнаємо природу", "🇬🇧 Англійська", "📐 Математика", "🎵 Музика"], 
+        "Пт": ["📚 Укр. література", "🎨 Образотворче мистецтво", "💻 Інформатика", "🏃‍♂️ Фізкультура"] 
+    };
+    let curU = "";
+    
+    const quotes = [
+        "Освіта - найпотужніша зброя, якою можна змінити світ 💪",
+        "Успіх - це сума маленьких зусиль, що повторюються день у день 🌟",
+        "Навчання ніколи не виснажує розум 🧠",
+        "Знання - це сила! 💡",
+        "Кожна хороша оцінка - крок до мрії 🎯",
+        "Вірте в себе і все вийде! ✨"
+    ];
+    
+    const badges = [
+        { icon: "🌟", name: "Перша оцінка", condition: (stats) => stats.total >= 1 },
+        { icon: "📚", name: "Книжковий хробак", condition: (stats) => stats.total >= 10 },
+        { icon: "🏆", name: "Відмінник", condition: (stats) => stats.avg >= 11 },
+        { icon: "🔥", name: "Серія 5 днів", condition: (stats) => stats.streak >= 5 },
+        { icon: "💯", name: "Перфекціоніст", condition: (stats) => stats.perfect >= 3 },
+        { icon: "⚡", name: "Блискавка", condition: (stats) => stats.total >= 50 }
+    ];
+    
+    function createParticles() {
+        const container = document.getElementById('particles');
+        container.innerHTML = '';
+        for(let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = -Math.random() * 15 + 's';
+            container.appendChild(p);
+        }
+    }
+    
+    function generateCalendar() {
+        const cal = document.getElementById('calendar');
+        if(!cal) return;
+        
+        const today = new Date();
+        const currentDay = today.getDate();
+        const currentMonth = today.getMonth();
+        const currentYear = today.getFullYear();
+        
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        
+        cal.innerHTML = '';
+        
+        const startDay = firstDay === 0 ? 6 : firstDay - 1;
+        for(let i = 0; i < startDay; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'cal-day empty';
+            cal.appendChild(empty);
+        }
+        
+        for(let i = 1; i <= daysInMonth; i++) {
+            const day = document.createElement('div');
+            day.className = 'cal-day';
+            if(i === currentDay) day.classList.add('today');
+            if(Math.random() > 0.7) day.classList.add('has-grades');
+            day.textContent = i;
+            cal.appendChild(day);
+        }
+    }
+    
+    function updateBadges(stats) {
+        const container = document.getElementById('badges-container');
+        if(!container) return;
+        container.innerHTML = '';
+        badges.forEach(badge => {
+            const el = document.createElement('div');
+            el.className = 'badge';
+            const unlocked = badge.condition(stats);
+            if(!unlocked) el.classList.add('locked');
+            el.innerHTML = `${badge.icon}<span class="badge-tooltip">${badge.name}</span>`;
+            
+            el.addEventListener('click', function() {
+                document.querySelectorAll('.badge').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+            
+            container.appendChild(el);
+        });
+        
+        document.addEventListener('click', function(e) {
+            if(!e.target.closest('.badge')) {
+                document.querySelectorAll('.badge').forEach(b => b.classList.remove('active'));
+            }
+        });
+    }
+    
+    function calculateStats(data) {
+        let total = 0, sum = 0, perfect = 0;
+        Object.values(data).forEach(e => {
+            const grade = parseInt(e.grade);
+            if(!isNaN(grade)) {
+                total++;
+                sum += grade;
+                if(grade === 12) perfect++;
+            }
+        });
+        return {
+            total,
+            avg: total > 0 ? (sum / total).toFixed(1) : 0,
+            perfect,
+            streak: Math.floor(Math.random() * 10)
+        };
+    }
+
+    function updateSettings() {
+        const theme = document.getElementById('theme-select').value;
+        const anim = document.getElementById('anim-toggle').checked;
+        const blur = document.getElementById('blur-toggle').checked;
+        const glass = document.getElementById('glass-toggle').checked;
+        const particles = document.getElementById('particles-toggle').checked;
+        const font = document.getElementById('font-select').value;
+
+        localStorage.setItem('diary-theme', theme);
+        localStorage.setItem('diary-anim', anim);
+        localStorage.setItem('diary-blur', blur);
+        localStorage.setItem('diary-glass', glass);
+        localStorage.setItem('diary-particles', particles);
+        localStorage.setItem('diary-font', font);
+
+        document.body.className = '';
+        const mainContent = document.getElementById('main-content');
+        
+        if(theme !== 'dark') document.body.classList.add(theme + '-theme');
+        if(anim) document.body.classList.add('anim-active');
+        
+        if(blur) {
+            mainContent.classList.add('blur-active');
+        } else {
+            mainContent.classList.remove('blur-active');
+            document.querySelectorAll('.grade-val').forEach(g => g.classList.remove('revealed'));
+        }
+        
+        if(glass) document.body.classList.add('glass-active');
+        if(font !== 'default') document.body.classList.add('font-' + font);
+        
+        const particlesEl = document.getElementById('particles');
+        if(particlesEl) {
+            particlesEl.style.display = particles ? 'block' : 'none';
+            if(particles && !particlesEl.hasChildNodes()) createParticles();
+        }
+    }
+
+    function loadSettings() {
+        const theme = localStorage.getItem('diary-theme') || 'dark';
+        const anim = localStorage.getItem('diary-anim') === 'true';
+        const blur = localStorage.getItem('diary-blur') === 'true';
+        const glass = localStorage.getItem('diary-glass') === 'true';
+        const particles = localStorage.getItem('diary-particles') === 'true';
+        const font = localStorage.getItem('diary-font') || 'default';
+        
+        document.getElementById('theme-select').value = theme;
+        document.getElementById('anim-toggle').checked = anim;
+        document.getElementById('blur-toggle').checked = blur;
+        document.getElementById('glass-toggle').checked = glass;
+        document.getElementById('particles-toggle').checked = particles;
+        document.getElementById('font-select').value = font;
+        updateSettings();
+    }
+
+    // Перевірка збереженого логіну при завантаженні
+    window.addEventListener('DOMContentLoaded', () => {
+        loadSettings();
+        const savedUser = localStorage.getItem('diary-user');
+        if (savedUser) {
+            curU = savedUser;
+            document.getElementById('login-page').classList.add('hidden');
+            if(curU === "858") {
+                document.getElementById('teacher-page').classList.remove('hidden');
+                loadRegisteredStudents();
+            } else {
+                document.getElementById('student-container').classList.remove('hidden');
+                nav('diary');
+                loadData();
+            }
+        }
+    });
+
+    function handleLogin() {
+        curU = document.getElementById('login-input').value.trim();
+        const fullName = document.getElementById('name-input').value.trim();
+        if(!curU) return alert("Введіть логін!");
+        
+        localStorage.setItem('diary-user', curU);
+
+        // Якщо це новий учень і введено ім'я, зберігаємо у список зареєстрованих
+        if (curU !== "858" && fullName) {
+            db.ref(`users/${curU}`).set({ fullName, login: curU });
+        }
+
+        document.getElementById('login-page').classList.add('hidden');
+        if(curU === "858") {
+            document.getElementById('teacher-page').classList.remove('hidden');
+            loadRegisteredStudents();
+        } else {
+            document.getElementById('student-container').classList.remove('hidden');
+            nav('diary');
+            loadData();
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('diary-user');
+        location.reload();
+    }
+
+    function loadRegisteredStudents() {
+        db.ref('users').once('value').then(snap => {
+            const users = snap.val() || {};
+            const container = document.getElementById('registered-students-list');
+            if (Object.keys(users).length === 0) {
+                container.innerHTML = '<p style="opacity:0.7">Ще немає зареєстрованих учнів.</p>';
+                return;
+            }
+            let html = '';
+            Object.values(users).forEach(u => {
+                html += `<div class="row" style="padding:6px 10px; font-size: 0.9rem;"><span><b>${u.fullName}</b></span><span style="opacity:0.7">${u.login}</span></div>`;
+            });
+            container.innerHTML = html;
+        });
+    }
+
+    function cleanSub(n) { return n.replace(/[^\w\sа-яіїєґ]/gi, '').trim(); }
+    
+    function saveGrade() {
+        const st = document.getElementById('t-student').value.trim();
+        const d = document.getElementById('t-day').value;
+        const sE = document.getElementById('t-sub').value;
+        const weekVal = parseInt(document.getElementById('t-week-select').value);
+        const input = document.getElementById('t-grade');
+        const v = Number(input.value);
+        if(!st || input.value === '') return alert("Введіть логін учня та оцінку!");
+        if(!Number.isInteger(v) || v < 1 || v > 12) return alert("Оцінка має бути цілим числом від 1 до 12.");
+        if(!scheduleData[d].includes(sE)) return alert("Цього предмета немає в розкладі на вибраний день!");
+        
+        const wKey = getWeekKey(weekVal);
+        const path = `scheduleByWeek/${st}/${wKey}/${d}/${cleanSub(sE)}`;
+        
+        db.ref(path).once('value').then(snap => {
+            const c = snap.val();
+            return db.ref(path).set(c ? c + ", " + v : String(v));
+        }).then(() => db.ref(`history/${st}`).push({ subject:sE, grade:v, date:new Date().toLocaleDateString(), week: wKey }))
+          .then(() => { alert("Оцінку додано!"); input.value=''; })
+          .catch(err => alert("Не вдалося зберегти: " + err.message));
+    }
+
+    function saveSem() {
+        const st = document.getElementById('t-student').value.trim();
+        const sE = document.getElementById('ts-sub').value;
+        const input = document.getElementById('ts-grade');
+        const v = Number(input.value);
+        if(!st || input.value === '') return alert("Заповніть логін учня та оцінку!");
+        if(!Number.isInteger(v) || v < 1 || v > 12) return alert("Семестрова оцінка має бути цілим числом від 1 до 12.");
+        db.ref(`semesters/${st}/${cleanSub(sE)}`).set(v).then(() => {
+            alert("Семестрову оцінку збережено!"); input.value = '';
+        }).catch(err => alert("Не вдалося зберегти: " + err.message));
+    }
+
+    let weekOffset = 0;
+    function getWeekKey(offset=weekOffset) {
+        const now = new Date();
+        const day = (now.getDay()+6)%7;
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate()-day+offset*7);
+        return monday.getFullYear()+'-'+String(monday.getMonth()+1).padStart(2,'0')+'-'+String(monday.getDate()).padStart(2,'0');
+    }
+    
+    function updateWeekLabel() {
+        const monday = new Date(getWeekKey()+'T12:00:00');
+        const friday = new Date(monday); friday.setDate(friday.getDate()+4);
+        const fmt = d => d.toLocaleDateString('uk-UA',{day:'numeric',month:'short'});
+        document.getElementById('week-label').textContent = (weekOffset===0?'Поточний тиждень · ':'')+fmt(monday)+' — '+fmt(friday);
+    }
+    
+    function changeWeek(delta) { 
+        weekOffset += delta; 
+        updateWeekLabel(); 
+        if(curU) renderDiary(); 
+    }
+
+    function saveTasks() {
+        const st = document.getElementById('t-student').value.trim();
+        const day = document.getElementById('task-day').value;
+        const subject = document.getElementById('task-sub').value;
+        const classwork = document.getElementById('task-classwork').value.trim();
+        const homework = document.getElementById('task-homework').value.trim();
+        if(!st) return alert("Спочатку введіть логін учня.");
+        if(!scheduleData[day].includes(subject)) return alert("Цього предмета немає в розкладі на вибраний день.");
+        if(!classwork && !homework) return alert("Введіть завдання на уроці та/або домашнє завдання.");
+        db.ref(`tasks/${st}/${getWeekKey(Number(document.getElementById('task-week').value))}/${day}/${cleanSub(subject)}`).set({classwork, homework})
+          .then(()=>{alert("Завдання збережено для вибраного тижня.");document.getElementById('task-classwork').value='';document.getElementById('task-homework').value='';})
+          .catch(err=>alert("Не вдалося зберегти: "+err.message));
+    }
+
+    function showLesson(day, subject) {
+        const panel=document.getElementById('lesson-detail');
+        db.ref(`tasks/${curU}/${getWeekKey()}/${day}/${cleanSub(subject)}`).once('value').then(snap=>{
+            const t=snap.val()||{};
+            let html=`<div class="card"><div class="card-header">${subject} · ${day}</div>`;
+            if(t.classwork) html+=`<div class="task-section"><h4>🧑‍🏫 Завдання на уроці</h4><p>${escapeHtml(t.classwork)}</p></div>`;
+            if(t.homework) html+=`<div class="task-section"><h4>🏠 Домашнє завдання</h4><p>${escapeHtml(t.homework)}</p></div>`;
+            if(!t.classwork&&!t.homework) html+=`<div class="task-section"><p style="opacity:.7">Для цього уроку завдань поки немає.</p></div>`;
+            html+=`<div style="padding:12px 20px"><button onclick="document.getElementById('lesson-detail').classList.add('hidden')" style="background:var(--border)">Закрити</button></div></div>`;
+            panel.innerHTML=html;panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'start'});
+        });
+    }
+    
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    
+    function renderDiary() {
+        const wKey = getWeekKey();
+        db.ref(`scheduleByWeek/${curU}/${wKey}`).once('value').then(snap=>{
+            const data=snap.val()||{}; let h='';
+            for(let d in scheduleData) {
+                h+=`<div class="card"><div class="card-header">${d}</div>`;
+                scheduleData[d].forEach(s=>{
+                    const g=(data[d]&&data[d][cleanSub(s)])?data[d][cleanSub(s)]:'—';
+                    h+=`<div class="row lesson-row" onclick="showLesson('${d}','${s.replace(/'/g,"\\'")}')"><span>${s}<small style="display:block;opacity:.6;font-weight:normal">Натисни, щоб переглянути завдання</small></span><span class="grade-val" style="color:var(--accent);font-weight:bold">${g}</span></div>`;
+                }); h+='</div>';
+            }
+            document.getElementById('diary-list').innerHTML=h;
+        });
+    }
+
+    function deleteAllStudentGrades() {
+        const st=document.getElementById('t-student').value.trim();
+        if(!st) return alert("Введіть логін учня.");
+        if(!confirm(`Видалити ВСІ оцінки учня «${st}» (історію, розклад по тижнях та семестрові)? Цю дію не можна скасувати.`)) return;
+        Promise.all([db.ref(`history/${st}`).remove(), db.ref(`scheduleByWeek/${st}`).remove(), db.ref(`schedule/${st}`).remove(), db.ref(`semesters/${st}`).remove()])
+          .then(()=>{document.getElementById('grades-to-delete').innerHTML='';alert("Усі оцінки учня повністю видалено.");})
+          .catch(err=>alert("Помилка видалення: "+err.message));
+    }
+
+    function deleteAllStudentsGradesGlobal() {
+        if(!confirm("УВАГА! Видалити взагалі УСІ оцінки, які є у ВСІХ учнів у базі даних? Цю дію неможливо скасувати!")) return;
+        Promise.all([db.ref(`history`).remove(), db.ref(`scheduleByWeek`).remove(), db.ref(`schedule`).remove(), db.ref(`semesters`).remove()])
+          .then(() => alert("Успішно видалено всі оцінки всіх учнів!"))
+          .catch(err => alert("Помилка: " + err.message));
+    }
+
+    function newWeek() {
+        if(!confirm("Розпочати новий тиждень? Поточні оцінки будуть архівовані.")) return;
+        
+        db.ref('scheduleByWeek').once('value', snap => {
+            const allData = snap.val() || {};
+            const timestamp = new Date().toLocaleDateString();
+            
+            Object.keys(allData).forEach(student => {
+                db.ref(`weekHistory/${student}`).push({
+                    date: timestamp,
+                    schedule: allData[student]
+                });
+            });
+            
+            db.ref('scheduleByWeek').remove().then(() => {
+                alert("Новий тиждень розпочато! Старі оцінки збережені в історії.");
+            });
+        });
+    }
+    
+    function loadStudentGrades() {
+        const st = document.getElementById('t-student').value.trim();
+        if(!st) return alert("Введіть логін учня!");
+        
+        db.ref(`history/${st}`).once('value', snap => {
+            const data = snap.val() || {};
+            const container = document.getElementById('grades-to-delete');
+            
+            if(Object.keys(data).length === 0) {
+                container.innerHTML = '<p style="opacity:0.7">Оцінок не знайдено</p>';
+                return;
+            }
+            
+            let html = '<div style="max-height:300px; overflow-y:auto">';
+            Object.keys(data).forEach(key => {
+                const grade = data[key];
+                html += `
+                    <div class="row" style="cursor:pointer; padding:10px" onclick="deleteGrade('${st}', '${key}')">
+                        <span>${grade.subject} - ${grade.date}</span>
+                        <span style="color:var(--danger)">❌ ${grade.grade}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            html += '<p style="opacity:0.7; font-size:0.85em; margin-top:10px">Натисніть на оцінку для видалення</p>';
+            container.innerHTML = html;
+        });
+    }
+    
+    function deleteGrade(student, gradeKey) {
+        if(!confirm("Видалити цю оцінку?")) return;
+        
+        db.ref(`history/${student}/${gradeKey}`).remove().then(() => {
+            alert("Оцінку видалено!");
+            loadStudentGrades();
+        });
+    }
+    
+    function globalClearDiary() { if(confirm("Скинути розклад ВСІМ?")) db.ref('scheduleByWeek').remove(); }
+    function globalClearAll() { if(confirm("Скинути ВСЕ?")) db.ref('/').remove(); }
+
+    function loadData() {
+        updateWeekLabel();
+        db.ref('scheduleByWeek/' + curU).on('value', () => renderDiary());
+
+        db.ref('history/' + curU).on('value', snap => {
+            const data = snap.val() || {};
+            let gG = {};
+            
+            const stats = calculateStats(data);
+            document.getElementById('total-grades').textContent = stats.total;
+            document.getElementById('avg-grade').textContent = stats.avg;
+            document.getElementById('perfect-grades').textContent = stats.perfect;
+            document.getElementById('streak-days').textContent = stats.streak;
+            document.getElementById('quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+            updateBadges(stats);
+            
+            Object.values(data).forEach(e => {
+                if(!gG[e.subject]) gG[e.subject] = [];
+                gG[e.subject].push({g: e.grade, d: e.date});
+            });
+            const c = document.getElementById('sub-btns'); c.innerHTML = "";
+            
+            const allSubjects = [
+                "📜 Історія", 
+                "📐 Математика", 
+                "🏃‍♂️ Фізкультура", 
+                "💻 Інформатика", 
+                "🌍 Географія", 
+                "🌿 Пізнаємо природу", 
+                "🇬🇧 Англійська", 
+                "📚 Укр. література", 
+                "✍️ Укр. мова", 
+                "🎵 Музика", 
+                "🎨 Образотворче мистецтво"
+            ];
+            
+            allSubjects.forEach(s => {
+                let b = document.createElement('button'); 
+                let grades = gG[s] || [];
+                let avg = grades.length > 0 ? (grades.reduce((sum, i) => sum + parseInt(i.g), 0) / grades.length).toFixed(1) : 0;
+                let trend = grades.length >= 2 ? (parseInt(grades[grades.length-1].g) > parseInt(grades[grades.length-2].g) ? '📈' : parseInt(grades[grades.length-1].g) < parseInt(grades[grades.length-2].g) ? '📉' : '➡️') : '';
+                
+                b.innerHTML = `${s}<br><small style="opacity:0.7">Середнє: ${avg} ${trend}</small>`;
+                b.style.background = "var(--card)"; b.style.border = "1px solid var(--border)"; b.style.color = "var(--text)";
+                b.onclick = () => {
+                    document.getElementById('sub-btns').classList.add('hidden');
+                    document.getElementById('sub-details').classList.remove('hidden');
+                    let gr = gG[s] || [];
+                    let sum = gr.reduce((a, i) => a + parseInt(i.g), 0);
+                    let average = gr.length > 0 ? (sum / gr.length).toFixed(1) : 0;
+                    let h = `<div class="card"><div class="card-header">${s}</div>`;
+                    h += `<div class="subject-stats"><span>📊 Всього: ${gr.length}</span><span>📈 Середнє: ${average}</span><span>⭐ Найвища: ${gr.length > 0 ? Math.max(...gr.map(i => parseInt(i.g))) : 0}</span></div>`;
+                    gr.forEach(i => h += `<div class="row"><span>${i.d}</span><b class="grade-val" onclick="revealGrade(this)">${i.g}</b></div>`);
+                    document.getElementById('det-card').innerHTML = h + "</div>";
+                };
+                c.appendChild(b);
+            });
+        });
+
+        db.ref('semesters/' + curU).on('value', snap => {
+            const data = snap.val() || {};
+            let h = "", sum = 0, count = 0;
+            const subs = [
+                "📜 Історія", 
+                "📐 Математика", 
+                "🏃‍♂️ Фізкультура", 
+                "💻 Інформатика", 
+                "🌍 Географія", 
+                "🌿 Пізнаємо природу", 
+                "🇬🇧 Англійська", 
+                "📚 Укр. література", 
+                "✍️ Укр. мова", 
+                "🎵 Музика", 
+                "🎨 Образотворче мистецтво"
+            ];
+            subs.forEach(fs => {
+                const s = cleanSub(fs);
+                if(data[s]) {
+                    let grade = parseInt(data[s]);
+                    let badgeClass = grade >= 10 ? 'grade-excellent' : grade >= 7 ? 'grade-good' : 'grade-average';
+                    h += `<div class="card semester-card"><div class="row"><b>${fs}</b><span class="grade-badge ${badgeClass}">${data[s]}</span></div></div>`;
+                    sum += grade; count++;
+                }
+            });
+            document.getElementById('sem-list').innerHTML = h || "<div class='row'>Табель порожній</div>";
+            document.getElementById('p-fill').style.width = count > 0 ? (sum/(count*12)*100) + "%" : "0%";
+        });
+        
+        generateCalendar();
+    }
+    
+    function revealGrade(element) {
+        if(document.getElementById('main-content').classList.contains('blur-active')) {
+            element.classList.toggle('revealed');
+        }
+    }
+
+    function openMenu() { document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+    function closeMenu() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+    function nav(id) { document.querySelectorAll('.page').forEach(p => p.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); closeMenu(); }
+    function backToSubs() { document.getElementById('sub-btns').classList.remove('hidden'); document.getElementById('sub-details').classList.add('hidden'); }
+</script>
+</body>
+</html>

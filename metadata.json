@@ -1,0 +1,6 @@
+{
+  "name": "Розумний щоденник",
+  "description": "Електронний шкільний щоденник зі зручним кабінетом учителя, керуванням класами, журналом оцінок, редактором розкладу та завданнями для всього класу.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
